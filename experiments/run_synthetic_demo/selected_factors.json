@@ -1,0 +1,74 @@
+[
+  {
+    "name": "vwap_premium_rev",
+    "expression": "-ts_mean(close / vwap - 1, 5)",
+    "source": "llm",
+    "rationale": "Close trading repeatedly above VWAP means late-session markups (pull-up trades). Such technical strength decays; short the premium as a positioning-crowding proxy.",
+    "train_ic": 0.04910144793306783,
+    "train_icir": 0.37726852017447093,
+    "direction": 1.0
+  },
+  {
+    "name": "gp_00",
+    "expression": "ts_min(neg(ts_min(neg(ret), 3)), 3)",
+    "source": "gp",
+    "rationale": "GP fitness=0.276",
+    "train_ic": -0.043030523025198116,
+    "train_icir": -0.3033988646713399,
+    "direction": -1.0
+  },
+  {
+    "name": "gp_01",
+    "expression": "ts_min(ts_min(neg(ret), 3), 3)",
+    "source": "gp",
+    "rationale": "GP fitness=0.245",
+    "train_ic": 0.03651648825385573,
+    "train_icir": 0.2695695929226955,
+    "direction": 1.0
+  },
+  {
+    "name": "gp_07",
+    "expression": "ts_min(neg(ts_min(ret, 3)), 3)",
+    "source": "gp",
+    "rationale": "GP fitness=0.155",
+    "train_ic": 0.023990724752542682,
+    "train_icir": 0.17836962509711496,
+    "direction": 1.0
+  },
+  {
+    "name": "high_20d_prox",
+    "expression": "close / ts_max(high, 20) - 1",
+    "source": "handcrafted",
+    "rationale": "Proximity to the 20-day high (George-Hwang anchor): near-high names keep drifting.",
+    "train_ic": -0.023993460341238105,
+    "train_icir": -0.17457428428811708,
+    "direction": -1.0
+  },
+  {
+    "name": "gp_08",
+    "expression": "ret",
+    "source": "gp",
+    "rationale": "GP fitness=0.104",
+    "train_ic": -0.015576870526477741,
+    "train_icir": -0.11344595202140764,
+    "direction": -1.0
+  },
+  {
+    "name": "skew_lottery",
+    "expression": "-ts_skew(ret, 60)",
+    "source": "llm",
+    "rationale": "Lottery preference: stocks with high upside skewness are over-bid by retail gamblers and subsequently underperform (negative skewness premium).",
+    "train_ic": -0.013644506514967607,
+    "train_icir": -0.09568567899577082,
+    "direction": -1.0
+  },
+  {
+    "name": "low_vol_20",
+    "expression": "-ts_std(ret, 20)",
+    "source": "handcrafted",
+    "rationale": "Low-volatility anomaly: low realized vol stocks earn higher risk-adjusted returns.",
+    "train_ic": 0.01289198549984815,
+    "train_icir": 0.07938081489757788,
+    "direction": 1.0
+  }
+]

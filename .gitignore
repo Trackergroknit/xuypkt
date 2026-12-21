@@ -1,0 +1,18 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# env
+.venv/
+.env
+
+# raw data is fetched on demand (scripts/fetch_data.py); sample data IS committed
+data/raw/
+
+# editor
+.idea/
+.vscode/

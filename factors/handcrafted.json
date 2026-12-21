@@ -1,0 +1,35 @@
+{
+  "source": "handcrafted",
+  "factors": [
+    {
+      "name": "reversal_5d",
+      "expression": "-ts_return(close, 5)",
+      "rationale": "Short-term reversal: recent 5-day winners underperform next (liquidity provision premium)."
+    },
+    {
+      "name": "momentum_120_20",
+      "expression": "ts_return(ts_shift(close, 20), 100)",
+      "rationale": "Classic intermediate momentum skipping the recent 20 days (Jegadeesh-Titman style)."
+    },
+    {
+      "name": "low_vol_20",
+      "expression": "-ts_std(ret, 20)",
+      "rationale": "Low-volatility anomaly: low realized vol stocks earn higher risk-adjusted returns."
+    },
+    {
+      "name": "amihud_20",
+      "expression": "ts_mean(abs(ret) / (amount + 1), 20)",
+      "rationale": "Amihud illiquidity: high price impact per yuan of volume commands a liquidity premium."
+    },
+    {
+      "name": "turnover_20",
+      "expression": "-ts_mean(turnover, 20)",
+      "rationale": "High average turnover signals speculative attention; heavy-turnover names underperform."
+    },
+    {
+      "name": "high_20d_prox",
+      "expression": "close / ts_max(high, 20) - 1",
+      "rationale": "Proximity to the 20-day high (George-Hwang anchor): near-high names keep drifting."
+    }
+  ]
+}

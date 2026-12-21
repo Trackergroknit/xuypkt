@@ -1,0 +1,74 @@
+[
+  {
+    "name": "gp_00",
+    "expression": "amount",
+    "source": "gp",
+    "rationale": "GP fitness=0.254",
+    "train_ic": -0.036527573721934097,
+    "train_icir": -0.25757793592330663,
+    "direction": -1.0
+  },
+  {
+    "name": "gp_04",
+    "expression": "div(ts_mean(volume, 250), add(vwap, low))",
+    "source": "gp",
+    "rationale": "GP fitness=0.163",
+    "train_ic": 0.0343977244556743,
+    "train_icir": 0.19103455479685605,
+    "direction": 1.0
+  },
+  {
+    "name": "turnover_20",
+    "expression": "-ts_mean(turnover, 20)",
+    "source": "handcrafted",
+    "rationale": "High average turnover signals speculative attention; heavy-turnover names underperform.",
+    "train_ic": 0.04257775837339381,
+    "train_icir": 0.1609669946249932,
+    "direction": 1.0
+  },
+  {
+    "name": "skew_lottery",
+    "expression": "-ts_skew(ret, 60)",
+    "source": "llm",
+    "rationale": "Lottery preference: stocks with high upside skewness are over-bid by retail gamblers and subsequently underperform (negative skewness premium).",
+    "train_ic": 0.018213322736361906,
+    "train_icir": 0.13069960529051694,
+    "direction": 1.0
+  },
+  {
+    "name": "pv_divergence",
+    "expression": "-ts_corr(close, volume, 20)",
+    "source": "llm",
+    "rationale": "Price-volume correlation divergence: a rising price carried by falling volume (negative corr) lacks conviction and tends to mean-revert, so anti-correlation scores positively.",
+    "train_ic": 0.019444153727423738,
+    "train_icir": 0.1220168622292396,
+    "direction": 1.0
+  },
+  {
+    "name": "reversal_5d",
+    "expression": "-ts_return(close, 5)",
+    "source": "handcrafted",
+    "rationale": "Short-term reversal: recent 5-day winners underperform next (liquidity provision premium).",
+    "train_ic": 0.017907760232233796,
+    "train_icir": 0.08119823343490998,
+    "direction": 1.0
+  },
+  {
+    "name": "vol_cooldown",
+    "expression": "-ts_zscore(turnover, 60)",
+    "source": "llm",
+    "rationale": "Turnover relative to its own 60-day distribution: abnormally hot names attract attention-driven overpricing that cools down; the negative z-score captures the cooldown premium.",
+    "train_ic": 0.01209255600100863,
+    "train_icir": 0.08051734348260163,
+    "direction": 1.0
+  },
+  {
+    "name": "amount_pulse",
+    "expression": "-ts_delta(log(amount + 1), 5)",
+    "source": "llm",
+    "rationale": "A 5-day surge in traded value is usually event/retail driven and reverts; fading the pulse harvests the attention reversal.",
+    "train_ic": 0.009661399438525628,
+    "train_icir": 0.07012659741985994,
+    "direction": 1.0
+  }
+]

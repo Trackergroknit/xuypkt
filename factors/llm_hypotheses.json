@@ -1,0 +1,56 @@
+{
+  "source": "llm",
+  "generator": "GLM (via ZCode), 2026-11-03, using the same prompt schema as factorfoundry/mining/llm.py",
+  "factors": [
+    {
+      "name": "candle_body_pos",
+      "expression": "ts_mean((close - low) / (high - low + 0.0001), 20)",
+      "rationale": "Where the close sits inside the daily range, averaged over a month. Consistently closing near the high means intraday buyers hold control into the close; persistent seller exhaustion is the opposite. Measures who wins the auction, independent of price direction."
+    },
+    {
+      "name": "vwap_premium_rev",
+      "expression": "-ts_mean(close / vwap - 1, 5)",
+      "rationale": "Close trading repeatedly above VWAP means late-session markups (pull-up trades). Such technical strength decays; short the premium as a positioning-crowding proxy."
+    },
+    {
+      "name": "pv_divergence",
+      "expression": "-ts_corr(close, volume, 20)",
+      "rationale": "Price-volume correlation divergence: a rising price carried by falling volume (negative corr) lacks conviction and tends to mean-revert, so anti-correlation scores positively."
+    },
+    {
+      "name": "vol_cooldown",
+      "expression": "-ts_zscore(turnover, 60)",
+      "rationale": "Turnover relative to its own 60-day distribution: abnormally hot names attract attention-driven overpricing that cools down; the negative z-score captures the cooldown premium."
+    },
+    {
+      "name": "amount_pulse",
+      "expression": "-ts_delta(log(amount + 1), 5)",
+      "rationale": "A 5-day surge in traded value is usually event/retail driven and reverts; fading the pulse harvests the attention reversal."
+    },
+    {
+      "name": "skew_lottery",
+      "expression": "-ts_skew(ret, 60)",
+      "rationale": "Lottery preference: stocks with high upside skewness are over-bid by retail gamblers and subsequently underperform (negative skewness premium)."
+    },
+    {
+      "name": "range_compression",
+      "expression": "-(ts_max(high, 20) - ts_min(low, 20)) / close",
+      "rationale": "20-day high-low range normalized by price: compressed ranges mark quiet accumulation phases that precede better risk-adjusted drifts than extended ranges."
+    },
+    {
+      "name": "price_pos_60",
+      "expression": "ts_rank(close, 60)",
+      "rationale": "Where today's close sits within its own 60-day distribution. Near local highs, anchoring and underreaction to good news support continuation (49/52-week-high family)."
+    },
+    {
+      "name": "gap_reversal",
+      "expression": "-ts_mean(open / ts_shift(close, 1) - 1, 5)",
+      "rationale": "Persistent overnight gaps up that fade intraday are sentiment spikes; fading the 5-day average gap harvests the overnight-intraday reversal spread."
+    },
+    {
+      "name": "illiq_shock",
+      "expression": "ts_delta(ts_mean(abs(ret) / (amount + 1), 10), 10)",
+      "rationale": "Worsening Amihud illiquidity (10d vs prior 10d): names becoming harder to trade demand compensation; the liquidity-premium change is priced forward."
+    }
+  ]
+}
